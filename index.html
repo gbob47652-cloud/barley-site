@@ -1,24 +1,86 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barley — Help & contact</title>
+<link rel="icon" href="icon.png">
+<script>
+(function () {
+  var titles = {"en":"Barley — Help & contact","ja":"Barley — ヘルプ","zh":"Barley — 帮助与联系"}, known = ["en","ja","zh"];
+  var asked = new URLSearchParams(location.search).get('lang'), pick = known.indexOf(asked) >= 0 ? asked : '';
+  if (!pick) {
+    var list = navigator.languages || [navigator.language || 'en'];
+    for (var i = 0; i < list.length && !pick; i++) {
+      var l = String(list[i]).toLowerCase().slice(0, 2);
+      if (known.indexOf(l) >= 0) pick = l;
+    }
+  }
+  pick = pick || 'en';
+  var root = document.documentElement;
+  root.setAttribute('data-show', pick);
+  root.lang = {"en":"en","ja":"ja","zh":"zh-Hans"}[pick];
+  document.title = titles[pick];
+  document.addEventListener('DOMContentLoaded', function () {
+    var links = document.querySelectorAll('a[data-keep]');
+    for (var i = 0; i < links.length; i++) links[i].href = links[i].getAttribute('href') + '?lang=' + pick;
+  });
+})();
+</script>
 <style>
-:root{--bg:#FBF6EE;--paper:#FFFDF9;--ink:#2E3229;--muted:#6F7466;--line:#E7DFD2;--accent:#4E7A4A}
-@media (prefers-color-scheme:dark){:root{--bg:#0A1831;--paper:#142744;--ink:#EEF2FB;--muted:#AAB6CF;--line:#2A3E62;--accent:#9CC79A}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:720px;margin:0 auto;padding:32px 16px 64px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px 22px}
-h1{font-size:28px;line-height:1.25;margin:0 0 8px}h2{font-size:20px;margin:28px 0 8px}h3{font-size:17px;margin:20px 0 6px}
-p,li{color:var(--ink)}em{color:var(--muted);font-style:normal}a{color:var(--accent)}
-table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-nav{display:flex;gap:16px;margin-bottom:16px;font-size:15px}nav a{text-decoration:none}
+:root{--bg:#F9F7F5;--card:#FFFFFF;--line:#F0E4D9;--ink:#2B1A10;--muted:#957865;--marker:#FEE29B;--link:#B85F17;--pill:#FFFFFF;--shade:0 3px 14px rgba(120,82,54,.1)}
+@media (prefers-color-scheme:dark){:root{--bg:#1D1611;--card:#2A2019;--line:#3A2D23;--ink:#F7E9DA;--muted:#B39B85;--marker:#5A4422;--link:#F2A060;--pill:#2A2019;--shade:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Hiragino Maru Gothic ProN","PingFang SC","Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:22px 16px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:20px}
+.brand img{width:40px;height:40px;border-radius:11px;box-shadow:var(--shade)}
+.langs{display:flex;gap:6px}
+.langs a{padding:5px 12px;border-radius:999px;background:var(--pill);color:var(--muted);text-decoration:none;font-size:14px;box-shadow:var(--shade)}
+.pages{display:flex;gap:18px;margin:0 4px 14px;font-size:15px}
+.pages a{color:var(--muted);text-decoration:none}
+.card{background:var(--card);border-radius:22px;padding:26px 22px 22px;box-shadow:var(--shade);margin-bottom:18px}
+h1{font-size:27px;line-height:1.3;margin:0 0 6px}
+h1 span{background:linear-gradient(transparent 55%,var(--marker) 55%,var(--marker) 92%,transparent 92%);padding:0 4px}
+@media (max-width:420px){h1{font-size:22px}}
+h2{font-size:19px;margin:30px 0 6px}h3{font-size:16.5px;margin:22px 0 4px}
+p,li{margin:8px 0}ul{padding-left:22px}
+em{color:var(--muted);font-style:normal;font-size:14px}a{color:var(--link)}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+th:nth-child(-n+2),td:nth-child(-n+2){white-space:nowrap}
+html[data-show] [data-lang]{display:none}
+html[data-show=en] .card[data-lang=en]{display:block}html[data-show=en] .pages[data-lang=en]{display:flex}html[data-show=en] .langs a[data-to=en]{background:var(--marker);color:var(--ink)}
+html[data-show=ja] .card[data-lang=ja]{display:block}html[data-show=ja] .pages[data-lang=ja]{display:flex}html[data-show=ja] .langs a[data-to=ja]{background:var(--marker);color:var(--ink)}
+html[data-show=zh] .card[data-lang=zh]{display:block}html[data-show=zh] .pages[data-lang=zh]{display:flex}html[data-show=zh] .langs a[data-to=zh]{background:var(--marker);color:var(--ink)}
 </style></head><body><main>
-<nav><a href="./">Barley</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
-<div class="card">
-<h1>Barley</h1>
+<header><a class="brand" href="./"><img src="icon.png" alt="">Barley</a><nav class="langs"><a data-to="en" href="?lang=en" lang="en">English</a><a data-to="ja" href="?lang=ja" lang="ja">日本語</a><a data-to="zh" href="?lang=zh" lang="zh-Hans">中文</a></nav></header>
+<nav class="pages" data-lang="en" lang="en"><a data-keep href="./">Help</a><a data-keep href="privacy.html">Privacy</a><a data-keep href="terms.html">Terms</a></nav><nav class="pages" data-lang="ja" lang="ja"><a data-keep href="./">ヘルプ</a><a data-keep href="privacy.html">プライバシー</a><a data-keep href="terms.html">利用規約</a></nav><nav class="pages" data-lang="zh" lang="zh-Hans"><a data-keep href="./">帮助</a><a data-keep href="privacy.html">隐私</a><a data-keep href="terms.html">协议</a></nav>
+<article class="card" data-lang="en" lang="en">
+<h1><span>Barley</span></h1>
 <p>A cozy pet who helps you get the little things done.</p>
 <h2>Help &amp; contact</h2>
-<p>Questions, bugs or ideas? Email <a href="mailto:gbob47652@gmail.com">gbob47652@gmail.com</a> — we read every message.</p>
-<p>When you write about a problem, it helps to include your iPhone model, iOS version and the app version (Me → About).</p>
+<p>Questions, bugs or ideas? Email <a href="mailto:gbob47652@gmail.com">gbob47652@gmail.com</a>. We read every message.</p>
+<p>When you write about a problem, it helps to include your iPhone model, iOS version and the app version (Me → About). Me → Help &amp; feedback → Share feedback details puts together what helps us find a problem (never your tasks, notes or chat), and you choose where to send it.</p>
 <h2>Your data</h2>
-<ul><li>Tasks, notes and records stay on your phone and are included in your iPhone's iCloud Backup.</li><li>AI chat is optional. You can turn it off and delete your cloud account in Me → Account &amp; privacy.</li><li>Read the full <strong>Privacy Policy</strong> and <strong>Terms of Use</strong> using the links above.</li></ul>
-</div></main></body></html>
+<ul><li>Tasks, notes and records stay on your device, and with iCloud sync on, in your own iCloud.</li><li>AI chat is optional. It starts only after you agree, and you can turn it off and delete your cloud account in Me → Account &amp; privacy.</li><li>Read the full <strong>Privacy Policy</strong> and <strong>Terms of Use</strong> using the links above.</li></ul>
+</article>
+<article class="card" data-lang="ja" lang="ja">
+<h1><span>Barley</span></h1>
+<p>小さなことを片づけるのを手伝ってくれる、ふわふわのペット。</p>
+<h2>ヘルプとお問い合わせ</h2>
+<p>ご質問、不具合、アイデアは <a href="mailto:gbob47652@gmail.com">gbob47652@gmail.com</a> までお送りください。すべて読んでいます。</p>
+<p>不具合のご連絡には、iPhone の機種、iOS のバージョン、アプリのバージョン（マイページ → このアプリについて）を添えていただけると助かります。マイページ → ヘルプとフィードバック → フィードバックの詳細を送る で、原因を探すのに役立つ情報（タスク・ノート・チャットの内容は含みません）をまとめて、送り先を選んで送れます。</p>
+<h2>あなたのデータ</h2>
+<ul><li>タスク、ノート、記録は端末の中に、iCloud 同期がオンならあなた自身の iCloud にも保存されます。</li><li>AI チャットは任意です。同意したときだけ始まり、マイページ → アカウントとプライバシー でオフにしたり、クラウドアカウントを削除したりできます。</li><li>詳しくは上の <strong>プライバシー</strong> と <strong>利用規約</strong> をご覧ください。</li></ul>
+</article>
+<article class="card" data-lang="zh" lang="zh-Hans">
+<h1><span>Barley</span></h1>
+<p>一只软软的小宠物，陪你把生活里的小事一件件做完。</p>
+<h2>帮助与联系</h2>
+<p>有问题、遇到 bug 或有想法，请写信到 <a href="mailto:gbob47652@gmail.com">gbob47652@gmail.com</a>，每一封我们都会看。</p>
+<p>反馈问题时，附上 iPhone 型号、iOS 版本和 App 版本（我 → 关于我们）会很有帮助。在 我 → 帮助与反馈 → 分享反馈信息 可以整理好帮我们找问题的信息（不含任务、笔记和聊天内容），由你选择发到哪里。</p>
+<h2>你的数据</h2>
+<ul><li>任务、笔记和记录保存在你的设备上；打开 iCloud 同步时，也保存在你自己的 iCloud 里。</li><li>AI 聊天是可选的，只有你同意后才会开始；在 我 → 账号与安全 可以关闭，也可以删除云账号。</li><li>完整内容请看上方的 <strong>隐私</strong> 和 <strong>协议</strong>。</li></ul>
+</article>
+</main></body></html>

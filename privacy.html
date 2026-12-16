@@ -1,55 +1,216 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barley Privacy Policy</title>
+<link rel="icon" href="icon.png">
+<script>
+(function () {
+  var titles = {"en":"Barley Privacy Policy","ja":"Barley プライバシーポリシー","zh":"Barley 隐私政策"}, known = ["en","ja","zh"];
+  var asked = new URLSearchParams(location.search).get('lang'), pick = known.indexOf(asked) >= 0 ? asked : '';
+  if (!pick) {
+    var list = navigator.languages || [navigator.language || 'en'];
+    for (var i = 0; i < list.length && !pick; i++) {
+      var l = String(list[i]).toLowerCase().slice(0, 2);
+      if (known.indexOf(l) >= 0) pick = l;
+    }
+  }
+  pick = pick || 'en';
+  var root = document.documentElement;
+  root.setAttribute('data-show', pick);
+  root.lang = {"en":"en","ja":"ja","zh":"zh-Hans"}[pick];
+  document.title = titles[pick];
+  document.addEventListener('DOMContentLoaded', function () {
+    var links = document.querySelectorAll('a[data-keep]');
+    for (var i = 0; i < links.length; i++) links[i].href = links[i].getAttribute('href') + '?lang=' + pick;
+  });
+})();
+</script>
 <style>
-:root{--bg:#FBF6EE;--paper:#FFFDF9;--ink:#2E3229;--muted:#6F7466;--line:#E7DFD2;--accent:#4E7A4A}
-@media (prefers-color-scheme:dark){:root{--bg:#0A1831;--paper:#142744;--ink:#EEF2FB;--muted:#AAB6CF;--line:#2A3E62;--accent:#9CC79A}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:720px;margin:0 auto;padding:32px 16px 64px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px 22px}
-h1{font-size:28px;line-height:1.25;margin:0 0 8px}h2{font-size:20px;margin:28px 0 8px}h3{font-size:17px;margin:20px 0 6px}
-p,li{color:var(--ink)}em{color:var(--muted);font-style:normal}a{color:var(--accent)}
-table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-nav{display:flex;gap:16px;margin-bottom:16px;font-size:15px}nav a{text-decoration:none}
+:root{--bg:#F9F7F5;--card:#FFFFFF;--line:#F0E4D9;--ink:#2B1A10;--muted:#957865;--marker:#FEE29B;--link:#B85F17;--pill:#FFFFFF;--shade:0 3px 14px rgba(120,82,54,.1)}
+@media (prefers-color-scheme:dark){:root{--bg:#1D1611;--card:#2A2019;--line:#3A2D23;--ink:#F7E9DA;--muted:#B39B85;--marker:#5A4422;--link:#F2A060;--pill:#2A2019;--shade:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Hiragino Maru Gothic ProN","PingFang SC","Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:22px 16px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:20px}
+.brand img{width:40px;height:40px;border-radius:11px;box-shadow:var(--shade)}
+.langs{display:flex;gap:6px}
+.langs a{padding:5px 12px;border-radius:999px;background:var(--pill);color:var(--muted);text-decoration:none;font-size:14px;box-shadow:var(--shade)}
+.pages{display:flex;gap:18px;margin:0 4px 14px;font-size:15px}
+.pages a{color:var(--muted);text-decoration:none}
+.card{background:var(--card);border-radius:22px;padding:26px 22px 22px;box-shadow:var(--shade);margin-bottom:18px}
+h1{font-size:27px;line-height:1.3;margin:0 0 6px}
+h1 span{background:linear-gradient(transparent 55%,var(--marker) 55%,var(--marker) 92%,transparent 92%);padding:0 4px}
+@media (max-width:420px){h1{font-size:22px}}
+h2{font-size:19px;margin:30px 0 6px}h3{font-size:16.5px;margin:22px 0 4px}
+p,li{margin:8px 0}ul{padding-left:22px}
+em{color:var(--muted);font-style:normal;font-size:14px}a{color:var(--link)}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+th:nth-child(-n+2),td:nth-child(-n+2){white-space:nowrap}
+html[data-show] [data-lang]{display:none}
+html[data-show=en] .card[data-lang=en]{display:block}html[data-show=en] .pages[data-lang=en]{display:flex}html[data-show=en] .langs a[data-to=en]{background:var(--marker);color:var(--ink)}
+html[data-show=ja] .card[data-lang=ja]{display:block}html[data-show=ja] .pages[data-lang=ja]{display:flex}html[data-show=ja] .langs a[data-to=ja]{background:var(--marker);color:var(--ink)}
+html[data-show=zh] .card[data-lang=zh]{display:block}html[data-show=zh] .pages[data-lang=zh]{display:flex}html[data-show=zh] .langs a[data-to=zh]{background:var(--marker);color:var(--ink)}
 </style></head><body><main>
-<nav><a href="./">Barley</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
-<div class="card">
-<h1>Barley Privacy Policy</h1>
-<p><em>Last updated October 29, 2026</em></p>
-<p>Barley ("the app", "we", "us") is a task and companion app for iPhone. This policy explains what the app collects, where it goes, and the choices you have. We wrote it to be read, not skimmed past.</p>
+<header><a class="brand" href="./"><img src="icon.png" alt="">Barley</a><nav class="langs"><a data-to="en" href="?lang=en" lang="en">English</a><a data-to="ja" href="?lang=ja" lang="ja">日本語</a><a data-to="zh" href="?lang=zh" lang="zh-Hans">中文</a></nav></header>
+<nav class="pages" data-lang="en" lang="en"><a data-keep href="./">Help</a><a data-keep href="privacy.html">Privacy</a><a data-keep href="terms.html">Terms</a></nav><nav class="pages" data-lang="ja" lang="ja"><a data-keep href="./">ヘルプ</a><a data-keep href="privacy.html">プライバシー</a><a data-keep href="terms.html">利用規約</a></nav><nav class="pages" data-lang="zh" lang="zh-Hans"><a data-keep href="./">帮助</a><a data-keep href="privacy.html">隐私</a><a data-keep href="terms.html">协议</a></nav>
+<article class="card" data-lang="en" lang="en">
+<h1><span>Barley Privacy Policy</span></h1>
+<p><em>Last updated December 15, 2026</em></p>
+<p>Barley ("the app", "we", "us") is a task and companion app for iPhone and iPad. This policy explains what the app keeps, what leaves your device, where it goes, and the choices you have.</p>
 <h2>The short version</h2>
-<ul><li>Your tasks, notes, timeline, focus sessions, moods and chat history are stored <strong>on your phone</strong>.</li><li>AI chat is <strong>optional</strong>. If you turn it on, the messages you send and some context (below) go to our server and to an AI provider so your pet can reply.</li><li>We don't show ads, don't sell your data, and don't use third-party analytics or tracking.</li><li>The app counts how features are used (for example, whether a call reminder was answered), without any content. You can turn this off.</li><li>You can turn AI off and delete your cloud account in <strong>Me → Account &amp; privacy</strong>.</li></ul>
-<h2>What stays on your phone</h2>
-<p>Tasks and lists, reminders, the timeline, notes, focus sessions, mood entries, daily reviews, chat history, your pet's memories about you, and your settings. This data doesn't leave your device unless you use AI chat or export a backup yourself. Deleting the app deletes it.</p>
-<h2>What leaves your phone, and why</h2>
-<h3>AI chat (only if you turn it on)</h3>
+<ul><li>Your tasks, notes, records, photos and chat history are kept <strong>on your device</strong>. With iCloud sync on, most of them are also kept in <strong>your own iCloud</strong>, which we can't see.</li><li>AI chat is <strong>optional</strong>. Only after you agree, what you send in chat (including photos) and some context go through our server to <strong>DeepSeek, whose servers are in China</strong>, so your pet can reply.</li><li>No ads, no selling of your data, no tracking, no third-party analytics.</li><li>The app counts how features are used, without any content. You can turn this off.</li><li>You can turn AI off and delete your cloud account at any time in <strong>Me → Account &amp; privacy</strong>.</li></ul>
+<h2>What stays on your device</h2>
+<p>Tasks and lists, reminders, the Timeline, notes and Barley's notes, focus sessions, moods, daily reviews, task photos, chat history and the photos in it, what your pet remembers about you, your pet's picture, and your settings. Widgets and Live Activities show this data on the same device.</p>
+<p>Voice input is turned into text by iOS on your device where your iPhone supports it (otherwise by Apple's speech service, under Apple's privacy policy). We never receive your voice.</p>
+<p>If you use iCloud Backup, your iPhone's backup includes the app's data.</p>
+<h2>Your iCloud (iCloud sync)</h2>
+<p>iCloud sync is on unless you turn it off. It keeps tasks, lists, notes, moods, focus and Timeline records, your pet's memories and its world (growth, shells, outfits and so on) in the private iCloud database of your Apple ID, so another iPhone or iPad with the same Apple ID gets them back. Apple stores this data; we can't see it. Chat, photos and device settings aren't synced.</p>
+<p>Turn it off in <strong>Me → Data &amp; backup → iCloud sync</strong>. What is already in iCloud stays there until you delete it in your iCloud settings.</p>
+<h2>What leaves your device, and why</h2>
+<h3>AI chat (only after you agree)</h3>
 <p>To write your pet's replies, the app sends:</p>
-<ul><li>the message you send and recent messages in the conversation;</li><li>what your pet remembers about you;</li><li>tasks in lists you've shared with your pet, and records you choose to attach.</li></ul>
-<p>Lists you keep private are never sent. These requests go through our server (hosted on Supabase) to <strong>DeepSeek</strong>, which generates the reply. Before your first chat, the app shows this and asks for your consent. AI providers may keep request logs under their own policies; we can't recall a request after it's sent.</p>
-<h3>Anonymous account</h3>
-<p>When you use AI features, the app creates an anonymous account on our server. It has no name, email or password. It's used to:</p>
-<ul><li>apply daily AI usage limits and prevent abuse;</li><li>run scheduled check-ins (for example, an evening pep talk).</li></ul>
+<ul><li>the message you send and recent messages in the conversation (older ones as a short summary);</li><li>a photo you send in chat (a smaller copy, sent once with that message);</li><li>what your pet remembers about you;</li><li>tasks in lists you share with your pet, and records you choose to attach (such as a note or a time summary); for an evening review you set up, that day's tasks and focus;</li><li>the date, time, time zone and language, and your pet's name and settings.</li></ul>
+<p>Lists you keep private, task photos and your pet's picture are never sent.</p>
+<p>These requests go through our server (hosted on Supabase) to <strong>DeepSeek</strong>, which writes the reply. Our server doesn't keep chat messages or photos. DeepSeek is a company in China and processes requests on <strong>servers in China</strong>. China has a personal information protection law, but its laws can also require companies to hand data to the authorities. DeepSeek may keep request logs under its own policy, and a request can't be recalled once sent. This is why the app explains all this and asks for your consent before your first chat, and why we ask you not to send sensitive personal information.</p>
+<h3>Anonymous cloud account</h3>
+<p>When you agree to AI chat, the app creates an anonymous account on our server. It has no name, email or password. It's used to:</p>
+<ul><li>apply daily AI limits and prevent abuse (it counts requests and when they happen, never their content);</li><li>run check-ins you set up (for example, an evening pep talk).</li></ul>
 <h3>Scheduled check-ins</h3>
-<p>For a check-in to arrive on time, our server stores what you asked for, when, and a short summary of context the pet needs (such as relevant memories), plus a notification token for your device.</p>
+<p>For a check-in to arrive on time, our server keeps what you asked for, when, a short summary of the context your pet needs, and a notification token for your device.</p>
 <h3>Anonymous usage counts</h3>
-<p>To learn which features help, the app sends short usage events to our server, such as "a call reminder was answered" or "a task was created", with the app version and a random ID made for this installation. These events never include task titles, chat messages, notes or any other content, and the random ID isn't linked to your AI account. You can turn this off in <strong>Me → Account &amp; privacy → Share anonymous usage stats</strong>; the app then stops sending and clears any unsent events.</p>
+<p>To learn which features help, the app sends short usage events, such as "a call reminder was answered" or "a task was created", with the app version and a random ID made for this installation. They never include task titles, chat messages, notes or other content, and the random ID isn't linked to your AI account. Turn this off in <strong>Me → Account &amp; privacy → Share anonymous usage stats</strong>; the app then stops sending and clears any unsent events.</p>
+<h3>Feedback you choose to send</h3>
+<p><strong>Share feedback details</strong> puts together the app version, recent problems and a log of app events (never your tasks, notes or chat) and opens the share sheet. It goes only where you choose to send it.</p>
+<h3>Barley Plus (when it becomes available)</h3>
+<p>Payment is handled by Apple; we never see your card details. To unlock Plus, our server checks your purchase with Apple and keeps its status with your anonymous account.</p>
 <h3>Notifications</h3>
-<p>Reminders you set are scheduled on your phone. Check-ins sent from our server use a push token delivered through Expo's push service and Apple Push Notification service.</p>
+<p>Reminders you set are scheduled on your device. Check-ins sent from our server use a notification token delivered through Expo's push service and the Apple Push Notification service.</p>
+<h3>Technical logs</h3>
+<p>Like any server, our hosting provider keeps short-lived technical logs (such as IP addresses and request times) for security and troubleshooting.</p>
 <h2>What we don't do</h2>
-<ul><li>No advertising and no ad identifiers.</li><li>No selling or renting of personal data.</li><li>No third-party analytics, tracking or profiling across apps.</li></ul>
-<h2>Service providers</h2>
-<table><thead><tr><th>Provider</th><th>What it does</th><th>Data involved</th></tr></thead><tbody><tr><td>Supabase</td><td>Hosts our server and the anonymous account</td><td>AI requests in transit, AI usage limits, anonymous usage events, check-in details, push token</td></tr><tr><td>DeepSeek</td><td>Generates AI replies</td><td>The AI chat content described above</td></tr><tr><td>Expo / Apple</td><td>Delivers push notifications</td><td>Push token, notification text</td></tr></tbody></table>
+<ul><li>No advertising and no advertising identifiers.</li><li>No selling or renting of personal data.</li><li>No third-party analytics, no tracking across apps or websites, no profiling.</li></ul>
+<h2>Service providers and where they are</h2>
+<div class="table"><table><thead><tr><th>Provider</th><th>Country</th><th>What it does</th><th>Data involved</th></tr></thead><tbody><tr><td>Supabase</td><td>United States</td><td>Hosts our server and the anonymous account</td><td>AI requests in transit, AI limits, check-in details, notification token, anonymous usage events</td></tr><tr><td>DeepSeek</td><td>China</td><td>Writes AI replies</td><td>The AI chat content described above</td></tr><tr><td>Expo</td><td>United States</td><td>Delivers notifications from our server</td><td>Notification token, notification text</td></tr><tr><td>Apple</td><td>United States</td><td>iCloud, notifications, payments</td><td>Under Apple's own privacy policy</td></tr></tbody></table></div>
 <h2>How long we keep it</h2>
-<ul><li>On your phone: until you delete it or the app.</li><li>Anonymous account, AI usage limits and check-in data: until you delete your cloud account in the app.</li><li>Anonymous usage events: up to 13 months, then deleted.</li><li>AI provider logs: according to the provider's own policy.</li></ul>
-<h2>Your choices</h2>
-<ul><li><strong>Turn off AI chat:</strong> Me → Account &amp; privacy. The app stops sending chat content and deletes your check-in details and push token from our server.</li><li><strong>Delete your cloud account:</strong> Me → Account &amp; privacy → Delete anonymous cloud account. This can't be undone; data on your phone stays.</li><li><strong>Export your records:</strong> Me → Data &amp; backup.</li><li><strong>Ask us anything</strong> or request access or deletion: <a href="mailto:gbob47652@gmail.com">gbob47652@gmail.com</a>.</li></ul>
-<p>Depending on where you live (for example, California or the EU), you may have extra rights to access, correct or delete your data. Contact us and we'll help.</p>
+<ul><li>On your device and in your iCloud: until you delete it.</li><li>Anonymous account, AI limits and check-in details: until you turn AI off (check-ins and notification token) or delete your cloud account (everything).</li><li>Anonymous usage events: up to 13 months, then deleted.</li><li>DeepSeek's logs: according to DeepSeek's own policy.</li></ul>
+<h2>Your choices and rights</h2>
+<ul><li><strong>Turn off AI chat:</strong> Me → Account &amp; privacy. The app stops sending chat content and deletes your check-in details and notification token from our server.</li><li><strong>Delete your cloud account:</strong> Me → Account &amp; privacy → Delete anonymous cloud account. This can't be undone; what's on your device stays.</li><li><strong>Turn off iCloud sync:</strong> Me → Data &amp; backup → iCloud sync.</li><li><strong>Export your records:</strong> Me → Data &amp; backup → Export a backup.</li><li><strong>Turn off usage counts:</strong> Me → Account &amp; privacy → Share anonymous usage stats.</li><li><strong>Ask us</strong> what we hold about you, or to correct, delete or stop using it: <a href="mailto:gbob47652@gmail.com">gbob47652@gmail.com</a>. The cloud account has no name or email, so deleting it in the app is the quickest way to remove everything on our server.</li></ul>
+<p>Depending on where you live (for example Japan, the EU or California), you may have further rights over your data. Contact us and we'll help.</p>
 <h2>Children</h2>
 <p>Barley isn't directed at children under 13, and we don't knowingly collect their personal information. If you believe a child has used AI chat, contact us and we'll delete the related cloud data.</p>
 <h2>Health and safety</h2>
 <p>Barley's pet is an AI companion, not a doctor, therapist or crisis service. If you're in danger or need urgent help, contact local emergency services.</p>
 <h2>Changes</h2>
 <p>If we change this policy, we'll update the date above and, for important changes, let you know in the app.</p>
-<h2>Contact</h2>
-<p>Email us at <a href="mailto:gbob47652@gmail.com">gbob47652@gmail.com</a>.</p>
-</div></main></body></html>
+<h2>Who we are and how to reach us</h2>
+<p>Barley is made by an individual developer, shown as the seller on the App Store. Email <a href="mailto:gbob47652@gmail.com">gbob47652@gmail.com</a>.</p>
+</article>
+<article class="card" data-lang="ja" lang="ja">
+<h1><span>Barley プライバシーポリシー</span></h1>
+<p><em>最終更新日：2026年12月15日</em></p>
+<p>Barley（以下「本アプリ」）は、iPhone・iPad 向けのタスクとペットのアプリです。このポリシーでは、本アプリが何を保存し、何が端末の外に送られ、どこで扱われるのか、そしてあなたが選べることを説明します。</p>
+<h2>かんたんに言うと</h2>
+<ul><li>タスク、ノート、記録、写真、チャットの履歴は<strong>あなたの端末の中</strong>に保存されます。iCloud 同期がオンなら、その多くは<strong>あなた自身の iCloud</strong> にも保存されます（私たちには見えません）。</li><li>AI チャットは<strong>任意</strong>です。あなたが同意したときだけ、チャットで送った内容（写真を含む）と一部の情報が、当社のサーバーを経由して <strong>DeepSeek（サーバーは中国）</strong> に送られ、ペットの返事が作られます。</li><li>広告なし、データの販売なし、トラッキングなし、外部の分析ツールなし。</li><li>機能の利用回数だけを匿名で数えます（内容は含みません）。オフにできます。</li><li>AI のオフとクラウドアカウントの削除は、いつでも<strong>マイページ → アカウントとプライバシー</strong>からできます。</li></ul>
+<h2>端末の中だけに保存されるもの</h2>
+<p>タスクとリスト、リマインダー、タイムライン、ノートと Barley の記録、集中の記録、気分、毎日のふりかえり、タスクの写真、チャットの履歴とその写真、ペットが覚えているあなたのこと、ペットのアイコン、設定。ウィジェットやライブアクティビティは、同じ端末の中でこれらを表示します。</p>
+<p>音声入力は、対応している iPhone では端末上で iOS が文字にします（対応していない場合は Apple の音声認識サービスが Apple のプライバシーポリシーに従って処理します）。あなたの声が当社に届くことはありません。</p>
+<p>iCloud バックアップを使っている場合、iPhone のバックアップに本アプリのデータも含まれます。</p>
+<h2>あなたの iCloud（iCloud 同期）</h2>
+<p>iCloud 同期は、オフにしない限りオンです。タスク、リスト、ノート、気分、集中とタイムラインの記録、ペットの記憶とペットの世界（成長、貝がら、着せ替えなど）を、あなたの Apple ID のプライベートな iCloud データベースに保存し、同じ Apple ID の別の iPhone・iPad でも使えるようにします。保存するのは Apple で、私たちには見えません。チャット、写真、端末の設定は同期しません。</p>
+<p><strong>マイページ → データとバックアップ → iCloud 同期</strong>でオフにできます。すでに iCloud にあるデータは、iCloud の設定で削除するまで残ります。</p>
+<h2>端末の外に送られるものと、その目的</h2>
+<h3>AI チャット（同意したときだけ）</h3>
+<p>ペットの返事を作るために、次のものを送ります。</p>
+<ul><li>送ったメッセージと、最近の会話（古いものは短い要約）</li><li>チャットで送った写真（小さくしたもの。そのメッセージと一緒に一度だけ）</li><li>ペットが覚えているあなたのこと</li><li>ペットと共有しているリストのタスクと、あなたが添付した記録（ノートや時間のまとめなど）。設定した夜のふりかえりでは、その日のタスクと集中の記録</li><li>日付・時刻・タイムゾーン・言語、ペットの名前と設定</li></ul>
+<p>非公開のリスト、タスクの写真、ペットのアイコンは送りません。</p>
+<p>これらは当社のサーバー（Supabase 上）を経由して <strong>DeepSeek</strong> に送られ、返事が作られます。当社のサーバーはメッセージや写真を保存しません。</p>
+<p><strong>外国にある第三者への提供について：</strong>DeepSeek は中国の会社で、<strong>中国国内のサーバー</strong>で処理します。中国には個人情報保護法がありますが、法律によって企業が当局へのデータ提供を求められることもあります。DeepSeek は自社の方針に従って記録を保存することがあり、送信したリクエストは取り消せません。そのため本アプリは、最初のチャットの前にこのことを説明して同意をいただき、機微な個人情報を送らないようお願いしています。</p>
+<h3>匿名のクラウドアカウント</h3>
+<p>AI チャットに同意すると、当社のサーバーに匿名のアカウントが作られます。名前・メールアドレス・パスワードはありません。次の目的にだけ使います。</p>
+<ul><li>AI の1日の利用上限と不正利用の防止（リクエストの回数と時刻だけを数え、内容は記録しません）</li><li>あなたが設定した定時の声かけ（夜の励ましなど）</li></ul>
+<h3>定時の声かけ</h3>
+<p>声かけを時間どおりに届けるため、当社のサーバーに、依頼の内容、時刻、ペットが必要とする情報の短い要約、端末の通知トークンを保存します。</p>
+<h3>匿名の利用状況</h3>
+<p>どの機能が役立っているかを知るため、「電話リマインダーに出た」「タスクを作った」のような短いイベントを、アプリのバージョンとこのインストール用に作ったランダムな ID と一緒に送ります。タスク名、チャット、ノートなどの内容は一切含まず、このランダムな ID は AI のアカウントとも結びつきません。<strong>マイページ → アカウントとプライバシー → 匿名の利用状況を送る</strong>でオフにすると、送信をやめ、未送信のイベントも消します。</p>
+<h3>あなたが送るフィードバック</h3>
+<p><strong>フィードバックの詳細を送る</strong>は、アプリのバージョン、最近の問題、アプリの動作記録（タスク・ノート・チャットの内容は含みません）をまとめて共有シートを開きます。あなたが選んだ送り先にだけ届きます。</p>
+<h3>Barley Plus（提供開始後）</h3>
+<p>支払いは Apple が行い、カード情報が当社に届くことはありません。Plus を有効にするため、当社のサーバーが Apple に購入を確認し、その状態を匿名のアカウントと一緒に保存します。</p>
+<h3>通知</h3>
+<p>あなたが設定したリマインダーは端末の中で予約されます。当社のサーバーから届く声かけは、Expo のプッシュサービスと Apple Push Notification service を通じて届きます。</p>
+<h3>技術的な記録</h3>
+<p>一般的なサーバーと同じく、ホスティング事業者はセキュリティと障害対応のため、IP アドレスやリクエスト時刻などの技術的な記録を短期間保存します。</p>
+<h2>行わないこと</h2>
+<ul><li>広告と広告 ID の利用</li><li>個人データの販売・貸し出し</li><li>外部の分析ツール、アプリやウェブサイトをまたぐトラッキング、プロファイリング</li></ul>
+<h2>委託先と所在国</h2>
+<div class="table"><table><thead><tr><th>委託先</th><th>所在国</th><th>役割</th><th>扱うデータ</th></tr></thead><tbody><tr><td>Supabase</td><td>アメリカ</td><td>当社サーバーと匿名アカウントの運用</td><td>経由する AI リクエスト、AI の利用上限、声かけの情報、通知トークン、匿名の利用状況</td></tr><tr><td>DeepSeek</td><td>中国</td><td>AI の返事の作成</td><td>上記の AI チャットの内容</td></tr><tr><td>Expo</td><td>アメリカ</td><td>当社サーバーからの通知の配信</td><td>通知トークン、通知の文面</td></tr><tr><td>Apple</td><td>アメリカ</td><td>iCloud、通知、支払い</td><td>Apple のプライバシーポリシーに従います</td></tr></tbody></table></div>
+<h2>保存期間</h2>
+<ul><li>端末とあなたの iCloud の中：あなたが削除するまで</li><li>匿名アカウント、AI の利用上限、声かけの情報：AI をオフにするまで（声かけと通知トークン）、またはクラウドアカウントを削除するまで（すべて）</li><li>匿名の利用状況：最長13か月で削除</li><li>DeepSeek の記録：DeepSeek の方針に従います</li></ul>
+<h2>あなたが選べること・請求できること</h2>
+<ul><li><strong>AI チャットをオフにする：</strong>マイページ → アカウントとプライバシー。チャット内容の送信を止め、当社サーバーから声かけの情報と通知トークンを削除します。</li><li><strong>クラウドアカウントを削除する：</strong>マイページ → アカウントとプライバシー → 匿名のクラウドアカウントを削除。元に戻せません。端末の中のデータは残ります。</li><li><strong>iCloud 同期をオフにする：</strong>マイページ → データとバックアップ → iCloud 同期</li><li><strong>記録を書き出す：</strong>マイページ → データとバックアップ → バックアップを書き出す</li><li><strong>利用状況の送信をやめる：</strong>マイページ → アカウントとプライバシー → 匿名の利用状況を送る</li><li><strong>開示・訂正・削除・利用停止などのご請求、ご質問：</strong><a href="mailto:gbob47652@gmail.com">gbob47652@gmail.com</a> までご連絡ください（個人情報保護法に基づくご請求を含みます）。クラウドアカウントには名前もメールアドレスもないため、当社サーバーのデータを消すには、アプリ内での削除がいちばん確実です。</li></ul>
+<h2>お子さまについて</h2>
+<p>本アプリは13歳未満のお子さまを対象としておらず、その個人情報を意図して集めることはありません。お子さまが AI チャットを使ったと思われる場合はご連絡ください。関係するクラウドのデータを削除します。</p>
+<h2>健康と安全について</h2>
+<p>Barley のペットは AI の話し相手であり、医師やカウンセラー、緊急の相談窓口ではありません。危険があるときや急いで助けが必要なときは、地域の緊急窓口に連絡してください。</p>
+<h2>変更について</h2>
+<p>このポリシーを変更したときは上の日付を更新し、大切な変更はアプリ内でお知らせします。</p>
+<h2>運営者とお問い合わせ先</h2>
+<p>Barley は、App Store に販売者として表示される個人の開発者が運営しています。住所などの詳しい情報が必要な場合は、ご請求に応じて遅滞なくお知らせします。お問い合わせ：<a href="mailto:gbob47652@gmail.com">gbob47652@gmail.com</a></p>
+</article>
+<article class="card" data-lang="zh" lang="zh-Hans">
+<h1><span>Barley 隐私政策</span></h1>
+<p><em>最后更新：2026年12月15日</em></p>
+<p>Barley（下称"本 App"）是一款 iPhone 和 iPad 上的任务与宠物陪伴 App。本政策说明本 App 保存什么、什么会离开你的设备、去往哪里，以及你可以做的选择。</p>
+<h2>简单来说</h2>
+<ul><li>你的任务、笔记、记录、照片和聊天记录保存在<strong>你的设备上</strong>。打开 iCloud 同步时（默认开启），其中大部分也会保存在<strong>你自己的 iCloud</strong> 里，我们看不到。</li><li>AI 聊天是<strong>可选的</strong>。只有你同意后，你在聊天里发送的内容（包括照片）和少量相关信息才会经我们的服务器发给 <strong>DeepSeek（服务器在中国）</strong>，用来生成宠物的回复。</li><li>没有广告，不出售你的数据，不追踪，不用第三方统计。</li><li>App 只匿名统计功能用了几次，不含任何内容，可以关闭。</li><li>随时可以在<strong>我 → 账号与安全</strong>关闭 AI、删除云账号。</li></ul>
+<h2>只保存在设备上的内容</h2>
+<p>任务和清单、提醒、时间轴、笔记和麦芽的记录、专注记录、心情、每日复盘、任务照片、聊天记录和其中的照片、宠物记住的关于你的事、宠物头像，以及你的设置。小组件和实时活动只在同一台设备上显示这些内容。</p>
+<p>语音输入：支持的 iPhone 上由 iOS 在设备上转成文字（不支持时由苹果的语音识别服务按苹果的隐私政策处理）。你的声音不会发给我们。</p>
+<p>如果你使用 iCloud 云备份，iPhone 的备份里也包含本 App 的数据。</p>
+<h2>你的 iCloud（iCloud 同步）</h2>
+<p>iCloud 同步默认开启。它把任务、清单、笔记、心情、专注和时间轴记录、宠物的记忆和宠物的世界（成长、贝壳、装扮等）保存在你 Apple ID 的私有 iCloud 数据库里，让同一 Apple ID 的另一台 iPhone 或 iPad 也能用。这些数据由苹果保存，我们看不到。聊天、照片和设备上的设置不会同步。</p>
+<p>在<strong>我 → 数据与备份 → iCloud 同步</strong>可以关闭。已经在 iCloud 里的数据会一直保留，直到你在 iCloud 设置里删除。</p>
+<h2>会离开设备的内容和原因</h2>
+<h3>AI 聊天（只在你同意后）</h3>
+<p>为了写出宠物的回复，App 会发送：</p>
+<ul><li>你发的消息和最近的对话（较早的对话以简短摘要发送）；</li><li>你在聊天里发的照片（压缩后的副本，只随那条消息发送一次）；</li><li>宠物记住的关于你的事；</li><li>和宠物共享的清单里的任务，以及你主动附上的记录（比如一篇笔记或时间统计）；你设置的晚间回顾会发送当天的任务和专注记录；</li><li>日期、时间、时区和语言，以及宠物的名字和设置。</li></ul>
+<p>未公开的清单、任务照片和宠物头像永远不会发送。</p>
+<p>这些请求经我们的服务器（托管在 Supabase）发给 <strong>DeepSeek</strong> 生成回复。我们的服务器不保存聊天消息和照片。</p>
+<p><strong>关于发往境外的数据：</strong>DeepSeek 是一家中国公司，在<strong>中国境内的服务器</strong>上处理请求。中国有个人信息保护法，但法律也可能要求企业向主管部门提供数据。DeepSeek 可能按其自身政策保存请求日志，已经发出的请求无法撤回。所以本 App 在第一次聊天前会说明这些并征得你的同意，也请不要发送敏感个人信息。</p>
+<h3>匿名云账号</h3>
+<p>你同意 AI 聊天时，App 会在我们的服务器上创建一个匿名账号，没有姓名、邮箱或密码，只用于：</p>
+<ul><li>每日 AI 用量上限和防止滥用（只记录请求的次数和时间，不记录内容）；</li><li>运行你设置的定时约定（比如每晚的鼓励）。</li></ul>
+<h3>定时约定</h3>
+<p>为了按时送达，我们的服务器会保存你约定的内容、时间、宠物需要的简短背景摘要，以及你设备的推送标识。</p>
+<h3>匿名使用数据</h3>
+<p>为了知道哪些功能有用，App 会发送简短的使用事件，比如"接听了来电提醒""创建了一个任务"，附带 App 版本和为这次安装随机生成的 ID。事件里不含任务标题、聊天、笔记等任何内容，这个随机 ID 也不和 AI 账号关联。在<strong>我 → 账号与安全 → 分享匿名使用数据</strong>可以关闭，关闭后停止发送并清除尚未发送的事件。</p>
+<h3>你主动发送的反馈</h3>
+<p><strong>分享反馈信息</strong>会把 App 版本、最近的问题和 App 的运行记录（不含任务、笔记、聊天内容）整理好，打开系统分享。只会发到你选择的地方。</p>
+<h3>Barley Plus（开放后）</h3>
+<p>付款由苹果处理，我们看不到你的银行卡信息。为了开通 Plus，我们的服务器会向苹果核对你的购买，并把会员状态和匿名账号一起保存。</p>
+<h3>通知</h3>
+<p>你设置的提醒在设备上预定。我们服务器发出的定时约定，经 Expo 推送服务和苹果推送服务（APNs）送达。</p>
+<h3>技术日志</h3>
+<p>和所有服务器一样，托管服务商会短期保存技术日志（比如 IP 地址和请求时间），用于安全和排查故障。</p>
+<h2>我们不做的事</h2>
+<ul><li>不放广告，不使用广告标识符。</li><li>不出售、不出租个人数据。</li><li>不用第三方统计，不跨 App 或网站追踪，不做用户画像。</li></ul>
+<h2>服务商及所在国家</h2>
+<div class="table"><table><thead><tr><th>服务商</th><th>所在国家</th><th>做什么</th><th>涉及的数据</th></tr></thead><tbody><tr><td>Supabase</td><td>美国</td><td>托管我们的服务器和匿名账号</td><td>经过的 AI 请求、AI 用量、定时约定、推送标识、匿名使用数据</td></tr><tr><td>DeepSeek</td><td>中国</td><td>生成 AI 回复</td><td>上面说明的 AI 聊天内容</td></tr><tr><td>Expo</td><td>美国</td><td>发送我们服务器的通知</td><td>推送标识、通知文字</td></tr><tr><td>Apple</td><td>美国</td><td>iCloud、通知、付款</td><td>按苹果自己的隐私政策</td></tr></tbody></table></div>
+<h2>保存多久</h2>
+<ul><li>设备上和你的 iCloud 里：直到你删除。</li><li>匿名账号、AI 用量和定时约定：关闭 AI 时删除定时约定和推送标识；删除云账号时全部删除。</li><li>匿名使用数据：最长 13 个月，之后删除。</li><li>DeepSeek 的日志：按 DeepSeek 自己的政策。</li></ul>
+<h2>你的选择和权利</h2>
+<ul><li><strong>关闭 AI 聊天：</strong>我 → 账号与安全。停止发送聊天内容，并从我们的服务器删除定时约定和推送标识。</li><li><strong>删除云账号：</strong>我 → 账号与安全 → 删除匿名云账号。无法恢复；设备上的数据会保留。</li><li><strong>关闭 iCloud 同步：</strong>我 → 数据与备份 → iCloud 同步。</li><li><strong>导出记录：</strong>我 → 数据与备份 → 导出本机记录。</li><li><strong>关闭使用数据：</strong>我 → 账号与安全 → 分享匿名使用数据。</li><li><strong>查询、更正、删除或停止使用你的数据，或者有任何问题：</strong>请写信到 <a href="mailto:gbob47652@gmail.com">gbob47652@gmail.com</a>。云账号没有姓名和邮箱，所以要删除我们服务器上的全部数据，在 App 里删除云账号最直接。</li></ul>
+<p>根据你所在的地区（比如日本、欧盟或美国加州），你可能还有其他权利。联系我们，我们会帮你。</p>
+<h2>儿童</h2>
+<p>Barley 不面向 13 岁以下的儿童，我们不会有意收集他们的个人信息。如果你认为有儿童使用了 AI 聊天，请联系我们，我们会删除相关的云端数据。</p>
+<h2>健康与安全</h2>
+<p>Barley 的宠物是 AI 陪伴，不是医生、心理咨询师或危机热线。如果你身处危险或需要紧急帮助，请联系当地的紧急服务。</p>
+<h2>政策变更</h2>
+<p>本政策变更时，我们会更新上面的日期；重要的变更会在 App 里告诉你。</p>
+<h2>我们是谁、怎么联系我们</h2>
+<p>Barley 由一位个人开发者运营，即 App Store 上显示的开发者。邮箱：<a href="mailto:gbob47652@gmail.com">gbob47652@gmail.com</a></p>
+</article>
+</main></body></html>

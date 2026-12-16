@@ -1,36 +1,125 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barley Terms of Use</title>
+<link rel="icon" href="icon.png">
+<script>
+(function () {
+  var titles = {"en":"Barley Terms of Use","ja":"Barley 利用規約","zh":"Barley 用户协议"}, known = ["en","ja","zh"];
+  var asked = new URLSearchParams(location.search).get('lang'), pick = known.indexOf(asked) >= 0 ? asked : '';
+  if (!pick) {
+    var list = navigator.languages || [navigator.language || 'en'];
+    for (var i = 0; i < list.length && !pick; i++) {
+      var l = String(list[i]).toLowerCase().slice(0, 2);
+      if (known.indexOf(l) >= 0) pick = l;
+    }
+  }
+  pick = pick || 'en';
+  var root = document.documentElement;
+  root.setAttribute('data-show', pick);
+  root.lang = {"en":"en","ja":"ja","zh":"zh-Hans"}[pick];
+  document.title = titles[pick];
+  document.addEventListener('DOMContentLoaded', function () {
+    var links = document.querySelectorAll('a[data-keep]');
+    for (var i = 0; i < links.length; i++) links[i].href = links[i].getAttribute('href') + '?lang=' + pick;
+  });
+})();
+</script>
 <style>
-:root{--bg:#FBF6EE;--paper:#FFFDF9;--ink:#2E3229;--muted:#6F7466;--line:#E7DFD2;--accent:#4E7A4A}
-@media (prefers-color-scheme:dark){:root{--bg:#0A1831;--paper:#142744;--ink:#EEF2FB;--muted:#AAB6CF;--line:#2A3E62;--accent:#9CC79A}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:720px;margin:0 auto;padding:32px 16px 64px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px 22px}
-h1{font-size:28px;line-height:1.25;margin:0 0 8px}h2{font-size:20px;margin:28px 0 8px}h3{font-size:17px;margin:20px 0 6px}
-p,li{color:var(--ink)}em{color:var(--muted);font-style:normal}a{color:var(--accent)}
-table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-nav{display:flex;gap:16px;margin-bottom:16px;font-size:15px}nav a{text-decoration:none}
+:root{--bg:#F9F7F5;--card:#FFFFFF;--line:#F0E4D9;--ink:#2B1A10;--muted:#957865;--marker:#FEE29B;--link:#B85F17;--pill:#FFFFFF;--shade:0 3px 14px rgba(120,82,54,.1)}
+@media (prefers-color-scheme:dark){:root{--bg:#1D1611;--card:#2A2019;--line:#3A2D23;--ink:#F7E9DA;--muted:#B39B85;--marker:#5A4422;--link:#F2A060;--pill:#2A2019;--shade:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Hiragino Maru Gothic ProN","PingFang SC","Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:22px 16px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:20px}
+.brand img{width:40px;height:40px;border-radius:11px;box-shadow:var(--shade)}
+.langs{display:flex;gap:6px}
+.langs a{padding:5px 12px;border-radius:999px;background:var(--pill);color:var(--muted);text-decoration:none;font-size:14px;box-shadow:var(--shade)}
+.pages{display:flex;gap:18px;margin:0 4px 14px;font-size:15px}
+.pages a{color:var(--muted);text-decoration:none}
+.card{background:var(--card);border-radius:22px;padding:26px 22px 22px;box-shadow:var(--shade);margin-bottom:18px}
+h1{font-size:27px;line-height:1.3;margin:0 0 6px}
+h1 span{background:linear-gradient(transparent 55%,var(--marker) 55%,var(--marker) 92%,transparent 92%);padding:0 4px}
+@media (max-width:420px){h1{font-size:22px}}
+h2{font-size:19px;margin:30px 0 6px}h3{font-size:16.5px;margin:22px 0 4px}
+p,li{margin:8px 0}ul{padding-left:22px}
+em{color:var(--muted);font-style:normal;font-size:14px}a{color:var(--link)}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+th:nth-child(-n+2),td:nth-child(-n+2){white-space:nowrap}
+html[data-show] [data-lang]{display:none}
+html[data-show=en] .card[data-lang=en]{display:block}html[data-show=en] .pages[data-lang=en]{display:flex}html[data-show=en] .langs a[data-to=en]{background:var(--marker);color:var(--ink)}
+html[data-show=ja] .card[data-lang=ja]{display:block}html[data-show=ja] .pages[data-lang=ja]{display:flex}html[data-show=ja] .langs a[data-to=ja]{background:var(--marker);color:var(--ink)}
+html[data-show=zh] .card[data-lang=zh]{display:block}html[data-show=zh] .pages[data-lang=zh]{display:flex}html[data-show=zh] .langs a[data-to=zh]{background:var(--marker);color:var(--ink)}
 </style></head><body><main>
-<nav><a href="./">Barley</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
-<div class="card">
-<h1>Barley Terms of Use</h1>
-<p><em>Last updated October 29, 2026</em></p>
+<header><a class="brand" href="./"><img src="icon.png" alt="">Barley</a><nav class="langs"><a data-to="en" href="?lang=en" lang="en">English</a><a data-to="ja" href="?lang=ja" lang="ja">日本語</a><a data-to="zh" href="?lang=zh" lang="zh-Hans">中文</a></nav></header>
+<nav class="pages" data-lang="en" lang="en"><a data-keep href="./">Help</a><a data-keep href="privacy.html">Privacy</a><a data-keep href="terms.html">Terms</a></nav><nav class="pages" data-lang="ja" lang="ja"><a data-keep href="./">ヘルプ</a><a data-keep href="privacy.html">プライバシー</a><a data-keep href="terms.html">利用規約</a></nav><nav class="pages" data-lang="zh" lang="zh-Hans"><a data-keep href="./">帮助</a><a data-keep href="privacy.html">隐私</a><a data-keep href="terms.html">协议</a></nav>
+<article class="card" data-lang="en" lang="en">
+<h1><span>Barley Terms of Use</span></h1>
+<p><em>Last updated December 15, 2026</em></p>
 <p>These terms are an agreement between you and the developer of Barley ("we", "us") about using the app. Apple's standard Licensed Application End User License Agreement also applies to apps downloaded from the App Store; where these terms say more, both apply.</p>
 <h2>Using Barley</h2>
 <ul><li>You need to be at least 13 years old to use Barley. If you're under the age of adulthood where you live, a parent or guardian should agree to these terms with you.</li><li>Use Barley for personal, lawful purposes. Don't try to break, overload, reverse engineer or misuse the app or our server, including the AI features.</li></ul>
 <h2>AI features</h2>
-<ul><li>Your pet's replies are generated by AI. They can be wrong, incomplete or unsuitable. Don't rely on them for medical, legal, financial or safety decisions.</li><li>Barley is not a medical device or a mental health service. If you're in crisis, contact local emergency services.</li><li>Don't use the AI to create content that is illegal, harmful, harassing or that infringes someone else's rights.</li><li>AI use has daily limits that may change, and AI features may sometimes be unavailable.</li></ul>
+<ul><li>AI chat is optional and starts only after you agree to how it works, as described in the Privacy Policy.</li><li>Your pet's replies are generated by AI. They can be wrong, incomplete or unsuitable. Don't rely on them for medical, legal, financial or safety decisions.</li><li>Barley is not a medical device or a mental health service. If you're in crisis, contact local emergency services.</li><li>Don't use the AI to create content that is illegal, harmful, harassing or that infringes someone else's rights.</li><li>AI use has daily limits that may change, and AI features may sometimes be unavailable.</li></ul>
 <h2>Your content</h2>
-<p>Tasks, notes and other content you create are yours. You give us permission to process the content you send to AI features only to provide those features, as described in the Privacy Policy.</p>
+<p>Tasks, notes, photos and other content you create are yours. You give us permission to process the content you send to AI features only to provide those features, as described in the Privacy Policy.</p>
 <h2>Reminders</h2>
 <p>We work hard to make reminders reliable, but notifications depend on your device settings, Focus modes, battery settings and network. Don't use Barley as your only reminder for anything critical, such as medication or safety-related tasks.</p>
-<h2>Paid features</h2>
-<p>If we offer paid features in the future, prices and terms will be shown before you buy. Purchases are handled by Apple and follow Apple's payment and refund policies.</p>
+<h2>Barley Plus</h2>
+<p>Barley Plus is an optional subscription. When it's available:</p>
+<ul><li>The price, length and what's included are shown in the app before you buy. Prices come from the App Store in your currency.</li><li>Payment is charged to your Apple ID when you confirm the purchase.</li><li>The subscription renews automatically for the same length unless you turn it off at least 24 hours before the current period ends. Your Apple ID is charged for the renewal within 24 hours before the period ends.</li><li>You can manage or cancel it in your Apple ID's subscription settings. Cancelling stops the next renewal; Plus stays on until the end of the period you paid for.</li><li>Refunds are handled by Apple under its policies. Use <strong>Restore purchases</strong> on the Plus page to bring Plus to another device with the same Apple ID.</li></ul>
 <h2>Changes and ending</h2>
 <p>We may update Barley or these terms. If a change is important, we'll let you know in the app. You can stop using Barley at any time and delete your cloud account in Me → Account &amp; privacy.</p>
 <h2>Disclaimers and limits</h2>
 <p>Barley is provided "as is". To the extent the law allows, we aren't liable for indirect or consequential losses, or for loss of data on your device. Nothing here limits rights you have under consumer protection law that can't be limited.</p>
 <h2>Contact</h2>
 <p>Email us at <a href="mailto:gbob47652@gmail.com">gbob47652@gmail.com</a>.</p>
-</div></main></body></html>
+</article>
+<article class="card" data-lang="ja" lang="ja">
+<h1><span>Barley 利用規約</span></h1>
+<p><em>最終更新日：2026年12月15日</em></p>
+<p>この規約は、Barley（以下「本アプリ」）の利用について、あなたと本アプリの開発者（以下「当方」）との間で定めるものです。App Store からダウンロードしたアプリには、Apple の標準使用許諾契約（Licensed Application End User License Agreement）も適用されます。この規約に定めがある点は、両方が適用されます。</p>
+<h2>本アプリの利用</h2>
+<ul><li>本アプリは13歳以上の方がご利用いただけます。お住まいの地域で未成年の方は、保護者の方と一緒にこの規約に同意してください。</li><li>個人的で適法な目的のためにご利用ください。本アプリや当方のサーバー（AI 機能を含む）を壊す、過剰な負荷をかける、解析する、悪用するなどの行為はしないでください。</li></ul>
+<h2>AI 機能</h2>
+<ul><li>AI チャットは任意です。プライバシーポリシーに書かれた仕組みに同意したときだけ始まります。</li><li>ペットの返事は AI が作ります。間違い、不足、不適切な内容を含むことがあります。医療・法律・お金・安全に関わる判断に使わないでください。</li><li>本アプリは医療機器でもメンタルヘルスのサービスでもありません。危機にあるときは、地域の緊急窓口に連絡してください。</li><li>違法なもの、有害なもの、嫌がらせ、他人の権利を侵害するものを AI で作らないでください。</li><li>AI には1日の利用上限があり、変わることがあります。また、AI 機能が一時的に使えないことがあります。</li></ul>
+<h2>あなたのコンテンツ</h2>
+<p>あなたが作ったタスク、ノート、写真などはあなたのものです。AI 機能に送った内容は、プライバシーポリシーのとおり、その機能を提供するためだけに当方が処理することを許諾していただきます。</p>
+<h2>リマインダー</h2>
+<p>リマインダーが確実に届くよう努めていますが、通知は端末の設定、集中モード、バッテリー設定、ネットワークに左右されます。服薬や安全に関わることなど、大切な用事の唯一のリマインダーとして使わないでください。</p>
+<h2>Barley Plus</h2>
+<p>Barley Plus は任意のサブスクリプションです。提供開始後は次のとおりです。</p>
+<ul><li>価格、期間、内容は購入前にアプリ内に表示されます。価格は App Store がお住まいの国の通貨で表示します。</li><li>代金は購入を確定したときに Apple ID に請求されます。</li><li>現在の期間が終わる24時間前までに自動更新をオフにしない限り、同じ期間で自動的に更新されます。更新の代金は、期間が終わる前の24時間以内に Apple ID に請求されます。</li><li>管理や解約は、Apple ID のサブスクリプション設定から行えます。解約すると次の更新が止まり、支払い済みの期間が終わるまで Plus を使えます。</li><li>返金は Apple の方針に従って Apple が対応します。同じ Apple ID の別の端末で Plus を使うには、Plus のページの「購入を復元」を使ってください。</li></ul>
+<h2>変更と利用の終了</h2>
+<p>当方は本アプリやこの規約を更新することがあります。大切な変更はアプリ内でお知らせします。あなたはいつでも利用をやめ、マイページ → アカウントとプライバシーからクラウドアカウントを削除できます。</p>
+<h2>免責と責任の制限</h2>
+<p>本アプリは現状のまま提供されます。法律で認められる範囲で、当方は間接的・派生的な損害や端末内のデータの消失について責任を負いません。ただし、消費者契約法など、法律上制限できないあなたの権利を制限するものではありません。</p>
+<h2>お問い合わせ</h2>
+<p><a href="mailto:gbob47652@gmail.com">gbob47652@gmail.com</a> までご連絡ください。</p>
+</article>
+<article class="card" data-lang="zh" lang="zh-Hans">
+<h1><span>Barley 用户协议</span></h1>
+<p><em>最后更新：2026年12月15日</em></p>
+<p>本协议是你与 Barley 开发者（下称"我们"）之间关于使用本 App 的约定。从 App Store 下载的 App 同时适用苹果的标准许可协议（Licensed Application End User License Agreement）；本协议有更多约定的地方，两者同时适用。</p>
+<h2>使用 Barley</h2>
+<ul><li>使用 Barley 需要年满 13 岁。如果你在所在地区未成年，请和父母或监护人一起同意本协议。</li><li>请把 Barley 用于个人、合法的用途。不要试图破坏、过度占用、逆向工程或滥用本 App 和我们的服务器（包括 AI 功能）。</li></ul>
+<h2>AI 功能</h2>
+<ul><li>AI 聊天是可选的，只有在你同意隐私政策里说明的处理方式后才会开始。</li><li>宠物的回复由 AI 生成，可能有错误、不完整或不合适。请不要用它来做医疗、法律、财务或安全方面的决定。</li><li>Barley 不是医疗器械，也不是心理健康服务。如果你身处危机，请联系当地的紧急服务。</li><li>不要用 AI 生成违法、有害、骚扰或侵犯他人权利的内容。</li><li>AI 有每日用量上限，上限可能调整，AI 功能也可能暂时不可用。</li></ul>
+<h2>你的内容</h2>
+<p>你创建的任务、笔记、照片等内容归你所有。你允许我们仅为提供 AI 功能而处理你发给 AI 功能的内容，具体见隐私政策。</p>
+<h2>提醒</h2>
+<p>我们尽力让提醒准时可靠，但通知会受设备设置、专注模式、电池设置和网络影响。请不要把 Barley 当作服药、安全等重要事情的唯一提醒。</p>
+<h2>Barley Plus</h2>
+<p>Barley Plus 是可选的订阅。开放后：</p>
+<ul><li>价格、时长和包含的内容会在购买前显示在 App 里，价格由 App Store 按你所在地区的货币显示。</li><li>确认购买时，费用从你的 Apple ID 扣除。</li><li>除非你在当前周期结束前至少 24 小时关闭自动续订，订阅会按相同时长自动续订；续订费用会在周期结束前 24 小时内从 Apple ID 扣除。</li><li>可以在 Apple ID 的订阅设置里管理或取消。取消后不再续订，已付费的周期结束前 Plus 仍然可用。</li><li>退款由苹果按其政策处理。要在同一 Apple ID 的另一台设备上使用 Plus，请在 Plus 页面点「恢复购买」。</li></ul>
+<h2>变更与停止使用</h2>
+<p>我们可能更新 Barley 或本协议，重要的变更会在 App 里告诉你。你可以随时停止使用 Barley，并在 我 → 账号与安全 删除云账号。</p>
+<h2>免责与责任限制</h2>
+<p>Barley 按"现状"提供。在法律允许的范围内，我们不对间接或附带的损失、设备上数据的丢失负责。本协议不限制你依消费者保护法享有、依法不能被限制的权利。</p>
+<h2>联系我们</h2>
+<p>邮箱：<a href="mailto:gbob47652@gmail.com">gbob47652@gmail.com</a></p>
+</article>
+</main></body></html>
